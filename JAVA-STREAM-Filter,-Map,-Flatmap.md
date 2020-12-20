@@ -11,3 +11,6 @@ Stream<String> addressStream = address.stream();
 List<String> songpa = addressStream.filter(s -> s.contains("송파구")).collect(Collectors.toList());
 songpa.stream().forEach(s-> System.out.println(s));
 ```
+>결과 :
+서울시 송파구 방이동
+서울시 송파구 송파동
