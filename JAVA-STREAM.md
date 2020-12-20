@@ -16,6 +16,7 @@ Stream과 Collection의 차이
 
 `
 String city = "서울#부산#대구#인천";
+
 // Stream 생성
 Stream<String> cities = Stream.of(city.split("#"));
 // 출력 
