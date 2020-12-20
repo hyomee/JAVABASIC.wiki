@@ -13,17 +13,5 @@ Stream과 Collection의 차이
 문자를 Stream 객체로 생성 
 - 문자를 배열로 변환 후 정적 Stream.of 메서드를 이용
 - of 메서드는 가변인자 파라미터를 받기 때문에 인자 개수에 영향을 받지 않음 
-
-`String city = "서울#부산#대구#인천";
-
-// Stream 생성
-Stream<String> cities = Stream.of(city.split("#"));
-
-// 출력 
-cities.forEach(s -> System.out.println(s));
-`
-> 결과 :
-서울
-부산
-대구
-인천
+- 배열의 일부를 Stream으로 변경 : Arrays.stream(array, from, to ) 사용
+- 요소가 없는 Stream 생성 
