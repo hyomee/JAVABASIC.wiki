@@ -1,0 +1,13 @@
+Filter : 특정 조건과 일치 하는 모든 요소를 담는 새로운 요소를 담는 새로운 스트림을 돌려 줌 
+
+```    
+List<String> address = new ArrayList<>();
+address.add("서울시 송파구 방이동");
+address.add("서울시 송파구 송파동");
+address.add("서울시 강남구 개포동");
+address.add("서울시 강남구 서초동");
+
+Stream<String> addressStream = address.stream();
+List<String> songpa = addressStream.filter(s -> s.contains("송파구")).collect(Collectors.toList());
+songpa.stream().forEach(s-> System.out.println(s));
+```
