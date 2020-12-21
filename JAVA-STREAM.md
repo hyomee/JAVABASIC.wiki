@@ -15,3 +15,22 @@ Stream과 Collection의 차이
 - of 메서드는 가변인자 파라미터를 받기 때문에 인자 개수에 영향을 받지 않음 
 - 배열의 일부를 Stream으로 변경 : Arrays.stream(array, from, to ) 사용
 - 요소가 없는 Stream 생성 
+
+** 문자열 스트림 
+`
+public class ArrayStream {
+  public static void main(String[] arg) {
+    String[] strings = new String[]{"c#", "java", "java script"};
+
+    // Stream 변환
+    System.out.println("===== Stream 변환 =======");
+    Stream<String> stringStream = Arrays.stream(strings);
+    stringStream.forEach(s -> System.out.println(s));
+
+    System.out.println("===== 배열에서 원하는 요소 찾기 =======");
+    // 배열에서 원하는 요소 찾기
+    Stream<String> stringStreamOfElement = Arrays.stream(strings, 1,3) ;
+    stringStreamOfElement.forEach(s -> System.out.println(s));
+  }
+}
+`
