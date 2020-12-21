@@ -16,7 +16,7 @@ Stream과 Collection의 차이
 - 배열의 일부를 Stream으로 변경 : Arrays.stream(array, from, to ) 사용
 - 요소가 없는 Stream 생성 
 
-## 배열스트림 ##
+# 배열스트림 #
 
 ```
 public class ArrayStream {
