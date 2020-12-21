@@ -15,5 +15,6 @@ songpa.stream().forEach(s-> System.out.println(s));
 >서울시 송파구 방이동<br>
 >서울시 송파구 송파동<br>
 
+[소스](https://github.com/hyomee/JAVABASIC/blob/main/src/com/hyomee/java/stream/Filter.java)
 **map : 스트립에 있는 값들을 특정 방식으로 변환 
 
