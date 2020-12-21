@@ -18,7 +18,7 @@ Stream과 Collection의 차이
 
 ** 문자열 스트림 
 
-`
+```
 public class ArrayStream {
   public static void main(String[] arg) {
     String[] strings = new String[]{"c#", "java", "java script"};
@@ -34,4 +34,4 @@ public class ArrayStream {
     stringStreamOfElement.forEach(s -> System.out.println(s));
   }
 }
-`
+```
