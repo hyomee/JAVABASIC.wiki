@@ -17,7 +17,7 @@ Stream과 Collection의 차이
 - 요소가 없는 Stream 생성 
 
 ### 배열스트림 ###
-
+Arrays.stream Method를 이용 하여 변환 한다.
 ```
 public class ArrayStream {
   public static void main(String[] arg) {
@@ -33,5 +33,53 @@ public class ArrayStream {
     Stream<String> stringStreamOfElement = Arrays.stream(strings, 1,3) ;
     stringStreamOfElement.forEach(s -> System.out.println(s));
   }
+}
+```
+
+### Collection Stream ###
+Collection interface의 default 메소드를 이용 해서 Stream을 만든다.
+
+```
+public interface Collection<E> extends Iterable<E> {
+ .... 
+    /**
+     * Returns a sequential {@code Stream} with this collection as its source.
+     *
+     * <p>This method should be overridden when the {@link #spliterator()}
+     * method cannot return a spliterator that is {@code IMMUTABLE},
+     * {@code CONCURRENT}, or <em>late-binding</em>. (See {@link #spliterator()}
+     * for details.)
+     *
+     * @implSpec
+     * The default implementation creates a sequential {@code Stream} from the
+     * collection's {@code Spliterator}.
+     *
+     * @return a sequential {@code Stream} over the elements in this collection
+     * @since 1.8
+     */
+    default Stream<E> stream() {
+        return StreamSupport.stream(spliterator(), false);
+    }
+
+    /**
+     * Returns a possibly parallel {@code Stream} with this collection as its
+     * source.  It is allowable for this method to return a sequential stream.
+     *
+     * <p>This method should be overridden when the {@link #spliterator()}
+     * method cannot return a spliterator that is {@code IMMUTABLE},
+     * {@code CONCURRENT}, or <em>late-binding</em>. (See {@link #spliterator()}
+     * for details.)
+     *
+     * @implSpec
+     * The default implementation creates a parallel {@code Stream} from the
+     * collection's {@code Spliterator}.
+     *
+     * @return a possibly parallel {@code Stream} over the elements in this
+     * collection
+     * @since 1.8
+     */
+    default Stream<E> parallelStream() {
+        return StreamSupport.stream(spliterator(), true);
+    }
 }
 ```
