@@ -72,9 +72,10 @@ public interface Collection<E> extends Iterable<E> {
     stringParallelStream.forEach(s -> System.out.println(s));
   }
 ```
-
+### Stream 객체 생성 
+1. Stream Empty 객체 생성 :: Stream.empty 사용 
 ```
-System.out.println("1. null를 대신 하여 empty 객체 생성 ");
+    System.out.println("1. null를 대신 하여 empty 객체 생성 ");
     Stream<String> stream = Stream.empty();
     System.out.println("stream :: " + stream.count());
     System.out.println("Stream.<String>empty()와 같음");
@@ -86,7 +87,9 @@ System.out.println("1. null를 대신 하여 empty 객체 생성 ");
             .add("java scaipt")
             .build();
     objectStream.forEach(o->System.out.println(o.getClass() + "::" + o));
-
+```
+2. Stream.builder를 이용한 객체 생성 
+```
     System.out.println("===================================================");
     System.out.println("2. builer를 이용한 객체 생성 ( String ) ");
     Stream<String> stringStream = Stream.<String>builder()
