@@ -139,3 +139,5 @@ public interface Collection<E> extends Iterable<E> {
     Stream<String> concat = Stream.concat(language1, language2);
     concat.forEach(o->System.out.println(o.getClass() + "::"  + o));
 ```
+8. Stream 대신 parallelStream을 사용 하여 병렬 Stream를 만들수 있음 
+9. Collection, Array가 아닌 경우는 parallel()을 이용해서 병렬 Stream을 만들 수 있으면 순차모드로 변경을 하는 경우는 sequential을 사용함
