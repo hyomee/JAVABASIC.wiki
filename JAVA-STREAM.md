@@ -98,29 +98,40 @@ public interface Collection<E> extends Iterable<E> {
             .add("java scaipt")
             .build();
     stringStream.forEach(o->System.out.println(o.getClass() + "::"  + o));
-
+```
+3. Stream.of를 이용한 객체 생성 
+  .of를 사용시 파라마테을 동적으로 적용 가능 함.
+```
     System.out.println("===================================================");
     System.out.println("3. Stream.of를 이용한 Stream 생성  ");
     Stream<String> streamof = Stream.of("java", "c#", "c++");
     streamof.forEach(o->System.out.println(o.getClass() + "::"  + o));
-
+```
+4. Stream.generate을 이용한 무한 스크림 생성 :: 주의 사이즈를 정해야함
+```
     System.out.println("===================================================");
     System.out.println("4. generate을 이용한 무한 스크림 생성 :: 주의 사이즈를 정해야함  ");
     Stream<String> streamGenerate = Stream.generate(()->"Echo").limit(5);
     streamGenerate.forEach(o->System.out.println(o.getClass() + "::"  + o));
     Stream<Double> streamGenerateRandoms = Stream.generate(Math::random).limit(5);
     streamGenerateRandoms.forEach(o->System.out.println(o.getClass() + "::"  + o));
-
+```
+5. Stream.iterate 이용한 스크림 생성 :: 주의 사이즈를 정해야함, 초기값 부터 해당값 ..
+```
     System.out.println("===================================================");
     System.out.println("5. iterate 이용한 스크림 생성 :: 주의 사이즈를 정해야함, 초기값 부터 해당값 ..  ");
     Stream<Integer> streamIterate = Stream.iterate(50, n->n+5).limit(5);
     streamIterate.forEach(o->System.out.println(o.getClass() + "::"  + o));
-
+```
+6. splitAsStream을 이용한 문자열 스트림 생성
+```
     System.out.println("===================================================");
-    System.out.println("6. 믄자영 스트림 : 정규 표현식을 이용한 문자열  ");
+    System.out.println("6. 문자열 스트림 : 정규 표현식을 이용한 문자열  ");
     Stream<String> compileStreams = Pattern.compile(", ").splitAsStream("python, nodejs");
     compileStreams.forEach(o->System.out.println(o.getClass() + "::"  + o));
-
+```
+6. Stream.concat을 이용한 스트림 연결하기
+```
     System.out.println("===================================================");
     System.out.println("6. 스트림 연결하기  ");
     Stream<String> language1 = Stream.of("java", "c#", "c++");
