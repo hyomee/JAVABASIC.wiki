@@ -130,7 +130,7 @@ public interface Collection<E> extends Iterable<E> {
     Stream<String> compileStreams = Pattern.compile(", ").splitAsStream("python, nodejs");
     compileStreams.forEach(o->System.out.println(o.getClass() + "::"  + o));
 ```
-6. Stream.concat을 이용한 스트림 연결하기
+7. Stream.concat을 이용한 스트림 연결하기
 ```
     System.out.println("===================================================");
     System.out.println("6. 스트림 연결하기  ");
